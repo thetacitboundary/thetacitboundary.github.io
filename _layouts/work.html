@@ -101,11 +101,6 @@ article .media img{max-width:100%;height:auto;display:block;margin:auto}
 article .translation{border-top:1px solid var(--line);margin-top:42px;padding-top:24px;font-size:15px}
 article .translation>.fr{font-size:18px;margin-bottom:16px}
 
-/* Reader comments */
-.reader-comments{margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
-.reader-comments h2{margin:0;font-size:17px;font-weight:400;line-height:1.55}
-.reader-comments .subtitle{margin:0 0 24px;font:italic 15px/1.5 var(--fr);color:var(--soft)}
-#disqus_thread{min-height:90px}
 </style>
 </head>
 <body>
@@ -126,26 +121,6 @@ article .translation>.fr{font-size:18px;margin-bottom:16px}
 {% if page.video %}<div class="media"><video controls preload="metadata" playsinline src="{{ page.video | relative_url }}"></video></div>{% endif %}
 <div class="body">{{ content }}</div>
 {% if page.french_body %}<div class="translation" lang="fr">{{ page.french_body | markdownify }}</div>{% endif %}
-{% if page.category == 'essais' or page.category == 'fiction' %}
-<section class="reader-comments" aria-label="독자의 말">
-<h2>독자의 말</h2>
-<p class="subtitle" lang="fr">Laisser un mot</p>
-<div id="disqus_thread"></div>
-</section>
-<script>
-var disqus_config = function () {
-  this.page.url = {{ page.url | absolute_url | jsonify }};
-  this.page.identifier = {{ page.slug | jsonify }};
-  this.page.title = {{ page.title | jsonify }};
-};
-(function () {
-  var d = document, s = d.createElement('script');
-  s.src = 'https://the-tacit-boundary.disqus.com/embed.js';
-  s.setAttribute('data-timestamp', +new Date());
-  (d.head || d.body).appendChild(s);
-})();
-</script>
-{% endif %}
 {% if page.series == 'pont-aux-choux' %}<a class="back" href="{{ '/#series-pont-aux-choux' | relative_url }}">← 퐁토슈 가의 사람들</a>
 {% elsif page.category == 'essais' %}<a class="back" href="{{ '/#essais' | relative_url }}">← 에세이</a>
 {% elsif page.category == 'fiction' %}<a class="back" href="{{ '/#fiction' | relative_url }}">← 소설</a>
