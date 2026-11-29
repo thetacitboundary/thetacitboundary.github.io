@@ -101,11 +101,6 @@ article .media img{max-width:100%;height:auto;display:block;margin:auto}
 article .translation{border-top:1px solid var(--line);margin-top:42px;padding-top:24px;font-size:15px}
 article .translation>.fr{font-size:18px;margin-bottom:16px}
 
-/* Reader comments */
-.reader-comments{margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
-.reader-comments h2{margin:0;font-size:17px;font-weight:400;line-height:1.55}
-.reader-comments .subtitle{margin:0 0 24px;font:italic 15px/1.5 var(--fr);color:var(--soft)}
-#disqus_thread{min-height:90px}
 </style>
 </head>
 <body class="home">
@@ -146,26 +141,6 @@ function list(id){
   var standalones=byCat(id).filter(function(p){return !seriesOf(p)});
   return grouped+standalones.map(item).join('')||(groups.length?'':'<div class="empty">아직 올린 글이 없어요.</div>');
 }
-var currentDisqusPost=null;
-var disqusScriptRequested=false;
-window.disqus_config=function(){
-  if(!currentDisqusPost)return;
-  this.page.url='https://thetacitboundary.github.io'+currentDisqusPost.url;
-  this.page.identifier=currentDisqusPost.id;
-  this.page.title=currentDisqusPost.ko;
-};
-function activateComments(p){
-  currentDisqusPost=p;
-  if(window.DISQUS){
-    window.DISQUS.reset({reload:true,config:window.disqus_config});
-  }else if(!disqusScriptRequested){
-    disqusScriptRequested=true;
-    var script=document.createElement('script');
-    script.src='https://the-tacit-boundary.disqus.com/embed.js';
-    script.async=true;
-    document.head.appendChild(script);
-  }
-}
 nav.innerHTML=CATS.map(function(c){return '<a href="#'+c.id+'" data-v="'+c.id+'"><span class="k">'+c.ko+'</span><span class="f">'+c.fr+'</span></a>'}).join('');
 function render(){
   var h=(location.hash||'#home').slice(1),tab=h,html='',post=POSTS.filter(function(p){return p.id===h})[0];
@@ -183,15 +158,13 @@ function render(){
     var media='';
     if(post.cover)media+='<div class="media"><img src="'+esc(post.cover)+'" alt=""></div>';
     if(post.video)media+='<div class="media"><video controls preload="metadata" playsinline src="'+esc(post.video)+'"></video></div>';
-    html='<article><h1>'+esc(post.ko)+'</h1>'+(post.fr?'<p class="ft">'+esc(post.fr)+'</p>':'')+'<div class="meta">'+esc(c2.ko)+' · '+esc(post.date)+'</div>'+(post.note?'<p class="note">'+esc(post.note)+'</p>':'')+media+'<div class="body">'+(post.body||'')+'</div>'+(post.frBody?'<div class="translation" lang="fr">'+post.frBody+'</div>':'')+((post.cat==='essais'||post.cat==='fiction')?'<section class="reader-comments" aria-label="독자의 말"><h2>독자의 말</h2><p class="subtitle" lang="fr">Laisser un mot</p><div id="disqus_thread"></div></section>':'')+'<a class="back" href="#'+(seriesOf(post)&&seriesById(seriesOf(post))?seriesById(seriesOf(post)).hash:post.cat)+'">← '+esc(seriesOf(post)&&seriesById(seriesOf(post))?seriesById(seriesOf(post)).ko:c2.ko)+' 목록</a></article>';
+    html='<article><h1>'+esc(post.ko)+'</h1>'+(post.fr?'<p class="ft">'+esc(post.fr)+'</p>':'')+'<div class="meta">'+esc(c2.ko)+' · '+esc(post.date)+'</div>'+(post.note?'<p class="note">'+esc(post.note)+'</p>':'')+media+'<div class="body">'+(post.body||'')+'</div>'+(post.frBody?'<div class="translation" lang="fr">'+post.frBody+'</div>':'')+'<a class="back" href="#'+(seriesOf(post)&&seriesById(seriesOf(post))?seriesById(seriesOf(post)).hash:post.cat)+'">← '+esc(seriesOf(post)&&seriesById(seriesOf(post))?seriesById(seriesOf(post)).ko:c2.ko)+' 목록</a></article>';
   }else if(h==='about'){
     tab='';html='<h2 class="page" style="font-family:var(--fr);font-style:italic;font-weight:400;margin-bottom:20px">À propos</h2><div class="intro intro-about" style="margin-top:0"><p class="ko">파리에서 한국어로 에세이와 소설을 쓴다. 익숙한 것에서 발견되는 낯섦, 경계에 놓인 존재들과 그들을 바라보는 시선에 관심이 있다.</p><p class="fr-i" lang="fr">J’écris à Paris, en coréen, des essais et de la fiction.<br>Je m’intéresse à l’étrangeté que l’on découvre dans le familier, aux êtres qui se tiennent à la lisière, et au regard qu’on porte sur eux.</p></div><div class="hist"><p class="h-ko">공동 작품집 다수 참여</p><p class="h-fr" lang="fr">Participation à plusieurs ouvrages collectifs.</p></div>';
   }else if(h==='contact'){
     tab='';html='<h2 class="page" style="font-family:var(--fr);font-style:italic;font-weight:400;margin-bottom:20px">Contact</h2><p style="font-size:14px;line-height:1.9;margin:0 0 6px">Instagram — <a href="https://www.instagram.com/the.tacit.boundary/" rel="noopener" style="text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px">@the.tacit.boundary</a></p><p style="font-size:14px;line-height:1.9;margin:0">Email — <a href="mailto:jayeejung@gmail.com" style="text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px">jayeejung@gmail.com</a></p>';
   }else{location.hash='#home';return}
   main.innerHTML=html;
-  if(post&&(post.cat==='essais'||post.cat==='fiction'))activateComments(post);
-  else currentDisqusPost=null;
   nav.querySelectorAll('a').forEach(function(a){if(a.dataset.v===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
 }
