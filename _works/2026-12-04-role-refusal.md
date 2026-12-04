@@ -28,6 +28,8 @@ french_body: |-
   À l’aune des critères du monde, je ne suis peut-être qu’une travailleuse étrangère et une femme divorcée. Mais je me suis enfin défaite de ce rôle parfait dans lequel je n’existais que pour éponger l’angoisse des autres.
   
   Et je suis sortie de scène.
+  
+  <p style="margin-top: 64px; color: #7a746b; font-size: 13px;">Extrait d’un texte publié dans le recueil collectif « 반항 ».</p>
 ---
 ### 에필로그 : 대본을 찢다
 
