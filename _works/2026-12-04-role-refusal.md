@@ -1,5 +1,6 @@
 ---
 title: "배역거부"
+french_title: "Refuser le rôle"
 category: essais
 year: "2026"
 published: true
