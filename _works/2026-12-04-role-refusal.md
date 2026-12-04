@@ -46,4 +46,4 @@ french_body: |-
 
 세상의 잣대로 보면 나는 이방인 노동자이자 이혼녀일지 모르지만, 나는 드디어 타인의 불안을 수습하기 위해 존재하던 완벽한 배역을 탈탈 털고 걸어 나왔다.
 
-<p style="margin-top: 64px; color: #7a746b; font-size: 13px;">이야기집 <span style="white-space: nowrap;">《반항》에</span> 실린 글 중 일부 발췌</p>
+<p style="margin-top: 64px; color: #7a746b; font-size: 13px;">이야기집 <span style="display: inline-block; white-space: nowrap; letter-spacing: 0;">〈반항〉에</span> 실린 글 중 일부 발췌</p>
