@@ -1,10 +1,19 @@
 ---
 title: "배역거부"
-french_title: "Épilogue : Déchirer le scénario"
 category: essais
 year: "2026"
 published: true
 french_body: |-
+  ### Prologue : La scène est vide
+  
+  Ceci n’est pas un roman. Ceci n’est pas non plus un essai.
+  
+  N’attendez pas de trouver ici le romantisme de Paris ni la complainte larmoyante d’une étrangère sur son sort.
+  
+  Je ne suis pas une actrice entrée en scène pour chercher du réconfort auprès de vous. Vous n’avez aucune légitimité à vous asseoir dans la salle pour assister au spectacle de mes dix années d’enfer.
+  
+  Ce texte commence donc par trahir vos attentes narratives.
+  
   ### Épilogue : Déchirer le scénario
   
   À nouveau, c’est moi qui parle.
@@ -31,6 +40,10 @@ french_body: |-
   
   <p style="margin-top: 64px; color: #7a746b; font-size: 13px;">Extrait d’un texte publié dans le recueil collectif « 반항 ».</p>
 ---
+### 프롤로그: 무대는 비어 있다.
+
+이것은 소설이 아니다. 이것은 수필도 아니다. 당신들은 이곳에서 파리의 낭만이나, 한 이방인 여성의 눈물겨운 신세 한탄을 기대해서는 안 된다. 나는 당신들에게 위로를 구하러 나온 배우가 아니다. 당신들은 관객석에 앉아 내 10년의 지옥을 관람할 자격이 없다. 그러므로 이 글은 서사적 기대를 배반하는 것부터 시작한다.
+
 ### 에필로그: 대본을 찢다
 
 다시, 내가 말한다.  
